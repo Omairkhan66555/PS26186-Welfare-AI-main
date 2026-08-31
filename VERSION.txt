@@ -1,0 +1,2 @@
+PS 26186 Personnel Welfare AI Demo - Fixed launcher version
+Fix: run_demo.bat now installs requirements before starting Streamlit.
