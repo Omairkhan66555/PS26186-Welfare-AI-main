@@ -834,66 +834,70 @@ with tabs[3]:
     band, icon = risk_band(score)
 
     # Compare against baseline assessment
-if "assessment" in st.session_state:
-    baseline_score = float(st.session_state["score"])
-else:
-    baseline_score = score
-
-delta = score - baseline_score
-
-st.markdown("### Projected AI Assessment")
-
-c1, c2, c3 = st.columns(3)
-
-with c1:
-    st.markdown(f"""
-    <div class="risk-result">
-        <div class="risk-label">CURRENT / BASELINE</div>
-        <div class="risk-number">{baseline_score:.0f}</div>
-        <div class="risk-label">AI welfare risk</div>
-    </div>
-    """, unsafe_allow_html=True)
-
-with c2:
-    st.markdown(f"""
-    <div class="risk-result">
-        <div class="risk-label">PROJECTED SCENARIO</div>
-        <div class="risk-number">{score:.0f}</div>
-        <div style="color:#32d6e8;font-weight:700;">
-            {icon} {band.upper()}
-        </div>
-    </div>
-    """, unsafe_allow_html=True)
-
-with c3:
-
-    if delta < 0:
-        change_text = f"↓ {abs(delta):.1f} points"
-        change_color = "#35d39a"
-    elif delta > 0:
-        change_text = f"↑ {abs(delta):.1f} points"
-        change_color = "#ff5c6c"
+    if "assessment" in st.session_state:
+        baseline_score = float(st.session_state["score"])
     else:
-        change_text = "NO CHANGE"
-        change_color = "#8da3b8"
+        baseline_score = score
 
-    st.markdown(f"""
-    <div class="risk-result">
-        <div class="risk-label">RISK CHANGE</div>
-        <div class="risk-number" style="color:{change_color};">
-            {change_text}
+    delta = score - baseline_score
+
+    st.markdown("### Projected AI Assessment")
+
+    c1, c2, c3 = st.columns(3)
+
+    with c1:
+        st.markdown(f"""
+        <div class="risk-result">
+            <div class="risk-label">CURRENT / BASELINE</div>
+            <div class="risk-number">{baseline_score:.0f}</div>
+            <div class="risk-label">AI welfare risk</div>
         </div>
-        <div class="risk-label">vs baseline</div>
-    </div>
-    """, unsafe_allow_html=True)
+        """, unsafe_allow_html=True)
 
-st.markdown("<br>", unsafe_allow_html=True)
+    with c2:
+        st.markdown(f"""
+        <div class="risk-result">
+            <div class="risk-label">PROJECTED SCENARIO</div>
+            <div class="risk-number">{score:.0f}</div>
+            <div style="color:#32d6e8;font-weight:700;">
+                {icon} {band.upper()}
+            </div>
+        </div>
+        """, unsafe_allow_html=True)
 
-st.info(
-    "💡 Demo move: reduce duty workload and fatigue, "
-    "then increase sleep quality. The projected AI score should respond."
-)
-st.markdown("**Demo tip:** lower duty workload/stress/fatigue or increase sleep quality to illustrate a lower estimated risk.")
+    with c3:
+
+        if delta < 0:
+            change_text = f"↓ {abs(delta):.1f} points"
+            change_color = "#35d39a"
+        elif delta > 0:
+            change_text = f"↑ {abs(delta):.1f} points"
+            change_color = "#ff5c6c"
+        else:
+            change_text = "NO CHANGE"
+            change_color = "#8da3b8"
+
+        st.markdown(f"""
+        <div class="risk-result">
+            <div class="risk-label">RISK CHANGE</div>
+            <div class="risk-number" style="color:{change_color};">
+                {change_text}
+            </div>
+            <div class="risk-label">vs baseline</div>
+        </div>
+        """, unsafe_allow_html=True)
+
+    st.markdown("<br>", unsafe_allow_html=True)
+
+    st.info(
+        "💡 Demo move: reduce duty workload and fatigue, "
+        "then increase sleep quality. The projected AI score should respond."
+    )
+
+    st.markdown(
+        "**Demo tip:** lower duty workload/stress/fatigue or increase "
+        "sleep quality to illustrate a lower estimated risk."
+    )
 
 # ---------- Unit Dashboard ----------
 with tabs[4]:
